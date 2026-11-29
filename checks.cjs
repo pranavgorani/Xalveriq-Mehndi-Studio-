@@ -96,7 +96,7 @@ async function run() {
       await click('#moodKeys button');await check("byId('board').querySelectorAll('img').length===1",'Keyword board');
       const doc=await send('DOM.getDocument'),input=await send('DOM.querySelector',{nodeId:doc.root.nodeId,selector:'#inspiration'});
       const start=requests.length;
-      await send('DOM.setFileInputFiles',{nodeId:input.nodeId,files:[path.join(__dirname,'assets','arabic.webp')]});
+      await send('DOM.setFileInputFiles',{nodeId:input.nodeId,files:[path.join(__dirname,'assets','photography','arabic.webp')]});
       await waitFor(()=>js("byId('board').querySelectorAll('img').length===2"));
       await check("byId('board').querySelector('figcaption').textContent==='Arabic Florals'",'Exact palette match ranked first');
       await send('DOM.setFileInputFiles',{nodeId:input.nodeId,files:[path.join(__dirname,'config.js')]});

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#412530">
+<meta name="robots" content="noindex,nofollow">
+<title>Studio Operations | Xalveriq Mehndi Studio</title>
+<link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/studio.css">
+</head>
+<body class="admin-body">
+<header>
+  <a class="logo" href="/">
+    <img src="/assets/brand-mark.svg" alt="" width="36" height="36">
+    <span>Xalveriq<small>Studio Operations</small></span>
+  </a>
+  <nav aria-label="Operations navigation">
+    <a href="/">Public studio</a>
+    <a href="/policies.html">Policies</a>
+  </nav>
+  <button type="button" id="adminLogout" hidden>Sign out</button>
+</header>
+
+<main class="collection">
+  <div class="eyebrow">Authenticated Studio Console</div>
+  <div class="heading">
+    <h1>Xalveriq Operations</h1>
+    <span class="muted" id="adminIdentity">Checking studio connection…</span>
+  </div>
+
+  <section id="adminOffline" class="policy-block" hidden>
+    <h2>Studio database &amp; authentication offline</h2>
+    <p>Configure <code>SUPABASE_URL</code>, <code>SUPABASE_ANON_KEY</code>, and <code>SUPABASE_SERVICE_ROLE_KEY</code> in your environment and apply the SQL migration to enable owner sign-in, live calendar management, and CRM records.</p>
+    <p><a class="btn" href="/">Return to customer studio</a></p>
+  </section>
+
+  <section id="adminLoginSection" class="policy-block" hidden>
+    <h2>Owner &amp; Manager Sign-in</h2>
+    <form id="adminLoginForm" class="admin-form">
+      <label>Email address<input type="email" id="adminEmail" required autocomplete="username"></label>
+      <label>Password<input type="password" id="adminPassword" required autocomplete="current-password"></label>
+      <button type="submit">Sign in to dashboard</button>
+      <p id="adminLoginError" class="error-text" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="adminApp" hidden>
+    <div class="chips" id="adminTabs" role="tablist" aria-label="Dashboard sections">
+      <button type="button" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="bookings">Calendar &amp; Bookings</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="customers">Customers</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="quotations">Quotations &amp; Pricing</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="gallery">Gallery</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="ai">AI &amp; Knowledge</button>
+    </div>
+
+    <div id="tab-overview" class="admin-panel">
+      <div class="metrics-grid" id="metricsGrid"></div>
+      <div id="analyticsDetails" class="policy-grid"></div>
+    </div>
+
+    <div id="tab-bookings" class="admin-panel" hidden>
+      <h2>Appointments &amp; Availability</h2>
+      <div id="bookingsList"></div>
+      <h3>Add Weekly Hours or Blocked Date</h3>
+      <form id="availabilityForm" class="admin-form">
+        <label>Artist<select id="availArtist" required></select></label>
+        <label>Type<select id="availKind"><option value="blocked">Blocked date</option><option value="weekly">Weekly hours</option></select></label>
+        <label>Date (for blocked)<input type="date" id="availDay"></label>
+        <label>Weekday 0–6 (for weekly)<input type="number" id="availWeekday" min="0" max="6" value="0"></label>
+        <label>Opens<input type="time" id="availOpens" value="10:00" required></label>
+        <label>Closes<input type="time" id="availCloses" value="19:00" required></label>
+        <button type="submit">Save availability rule</button>
+      </form>
+      <p id="availStatus" role="status"></p>
+    </div>
+
+    <div id="tab-customers" class="admin-panel" hidden>
+      <h2>Customer Directory</h2>
+      <div id="customersList"></div>
+    </div>
+
+    <div id="tab-quotations" class="admin-panel" hidden>
+      <h2>Quotations</h2>
+      <div id="quotationsList"></div>
+      <h3>Pricing Rules</h3>
+      <form id="pricingForm" class="admin-form">
+        <label>Rules JSON<textarea id="pricingJson" rows="8"></textarea></label>
+        <button type="submit">Update studio pricing</button>
+      </form>
+      <p id="pricingStatus" role="status"></p>
+    </div>
+
+    <div id="tab-gallery" class="admin-panel" hidden>
+      <h2>Catalogue Designs</h2>
+      <form id="designForm" class="admin-form">
+        <label>Slug<input id="designSlug" required placeholder="royal-rajasthani"></label>
+        <label>Title<input id="designTitle" required placeholder="Royal Rajasthani"></label>
+        <label>Category<input id="designCategory" required value="Bridal"></label>
+        <label>Motifs (comma-separated)<input id="designMotifs" placeholder="peacock, lotus, lattice"></label>
+        <label>Description<input id="designDescription" required></label>
+        <label>Upload approved image (optional)<input type="file" id="designImageFile" accept="image/webp,image/jpeg,image/png"></label>
+        <button type="submit">Add catalogue design</button>
+      </form>
+      <p id="designStatus" role="status"></p>
+      <div id="designsList"></div>
+    </div>
+
+    <div id="tab-ai" class="admin-panel" hidden>
+      <h2>AI Assistant &amp; Knowledge Base</h2>
+      <div class="policy-block">
+        <label class="creative-check"><input type="checkbox" id="toggleConsult"> Enable AI design consultant &amp; concierge</label>
+        <label class="creative-check"><input type="checkbox" id="toggleVision"> Enable AI motif image scanner</label>
+        <button type="button" id="saveAiFlags">Save AI feature toggles</button>
+        <p id="aiFlagStatus" role="status"></p>
+      </div>
+      <form id="knowledgeForm" class="admin-form">
+        <label>Question / Topic<input id="kbTopic" required placeholder="How long should paste stay on?"></label>
+        <label>Approved Answer<textarea id="kbAnswer" rows="3" required></textarea></label>
+        <button type="submit">Add knowledge entry</button>
+      </form>
+      <div id="knowledgeList"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Xalveriq Mehndi Studio · Operations Console</span>
+  <span class="muted">Powered by Xalveriq</span>
+</footer>
+
+<script src="/client/context.js"></script>
+<script src="/client/admin.js"></script>
+</body>
+</html>

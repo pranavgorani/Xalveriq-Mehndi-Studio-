@@ -1,0 +1,11 @@
+.git
+.env*
+.vercel
+node_modules
+dist
+Xalveriq (1).html
+evidence
+tests
+*.md
+supabase
+
