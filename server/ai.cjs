@@ -125,7 +125,7 @@ function matches(analysis, designs) {
 }
 
 async function dispatch(path,method,body,req,context={}) {
-  const feature={'/api/ai/consult':'consult','/api/ai/analyze-image':'vision','/api/ai/concierge':'concierge'}[path];
+  const feature={'/api/ai/consult':'consult','/api/ai/analyze-image':'vision','/api/ai/concierge':'concierge','/api/ai/generate-design':'consult'}[path];
   if(!feature) throw fail(404,'Unknown assistant.');
   if(method!=='POST') throw fail(405,'Use POST for this request.');
   if(!flags(context.env)[feature] || context.flags?.[feature]===false) throw fail(503,'This AI feature is currently offline.');
@@ -135,6 +135,17 @@ async function dispatch(path,method,body,req,context={}) {
     const output=await generate(feature,visionSchema,{task:'Describe only visible henna. For unrelated or unclear photos choose uncertain and unknown. Use the closest listed attributes.'},validatedImage(body.image),context);
     const references=matches(output,designs);
     return {analysis:output,matches:references,uncertain:output.confidence==='uncertain' || !references[0]?.score};
+  }
+  if(path==='/api/ai/generate-design') {
+    const promptText=typeof body.prompt==='string'?body.prompt.trim().slice(0,800):'';
+    if(!promptText) throw fail(400,'Enter a design description.');
+    const schema=object({
+      design:choice(designs.map(d=>d.key)),
+      motifs:list(motifs),
+      artistNote:{type:'string'}
+    });
+    const concept=await generate(feature,schema,{task:'Recommend a matching catalogue key, motif list and concise artist preparation note for this custom mehndi concept.',prompt:promptText,style:body.style,coverage:body.coverage,catalogue:designs.map(d=>({key:d.key,title:d.title}))},null,context);
+    return {source:'AI-assisted concept specification',concept};
   }
   const turns=messages(body);
   if(feature==='concierge') {

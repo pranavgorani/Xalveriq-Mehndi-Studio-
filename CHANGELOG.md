@@ -1,12 +1,16 @@
 # Changelog
 
-## [2.0.0] - 2026-11-29 (Branch: `feature/xalveriq-mehndi-v2`)
+## [3.0.0] - 2026-12-06 (Branch: `feature/xalveriq-immersive-upgrade`)
 
 ### Added
-- **Editorial UI & Authentic Photography**: Upgraded `index.html` and `studio.css` with authentic licensed mehndi photography in `assets/photography/`, SVG brand mark (`assets/brand-mark.svg`), SVG icon sprite (`assets/icons.svg`), About & Services overview, and Aftercare Guide.
-- **Filterable Portfolio Gallery**: Added `gallery.js` and `assets/references.json` supporting 9 categories (Bridal, Arabic, Minimal, Indo-Arabic, Engagement, Feet, Festival, Portrait, Preparation) with keyword search and safe DOM rendering.
-- **Virtual Mehndi Try-On**: Added `client/creative.js` and vector overlays (`client/overlays/{bridal,arabic,minimal}.svg`) for on-device hand photo alignment, scaling, rotation, opacity, PNG export, and estimate attachment.
-- **AI Design Consultant, Image Scanner & Concierge**: Integrated `server/ai.cjs` and upgraded `mood.js` with EXIF-stripping JPEG preparation, explicit consent controls, strict JSON schema validation, and deterministic offline fallbacks.
-- **Backend API & Database Layer**: Added `api/index.js`, `server/http.cjs`, `server/data.cjs`, `server/messaging.cjs`, `server/pdf.cjs`, `server/public.cjs`, and `supabase/migrations/20261129135647_studio_operations.sql`.
-- **Admin Operations Console & Policies**: Added `admin.html`, `client/admin.js`, and `policies.html`.
-- **Testing & Build**: Added `tests/unit.cjs`, `tests/e2e-v2.cjs`, `build.cjs`, `vercel.json`, `sitemap.xml`, `robots.txt`, and `.env.example`.
+- **Premium Light Theme & Editorial Redesign**: Warm ivory (`#FAF7F0`), champagne sand (`#EDE3D4`), antique gold (`#B89555`), muted sage (`#87977E`), rich henna brown (`#613D29`), deep charcoal (`#252923`), and heritage plum (`#412530`) in `studio.css`.
+- **WebGL2 3D Hand & Bridal Showcase (`client/engine3d.js`)**: Real-time 3D articulated hand with gold bridal bangles and ring, 360° orbit/zoom/views, 5 skin tones, mehndi UV texture switching, personalized initials, before/after toggle, progressive application animation (Play/Pause/Replay/Speed), and hero Pause Motion control.
+- **Live AR Virtual Try-On (`client/ar.js`)**: On-device camera stream with skin-region hand centroid tracking, front/back camera switch, palm/back mode, tracking confidence indicator, local PNG capture, and photo upload fallback.
+- **Xalveriq AI Design Lab (`client/design-lab.js`, `/api/ai/generate-design`)**: Multi-panel natural-language concept generator with deterministic procedural SVG fallback, local saved concepts, 3D hand transfer, and booking integration.
+- **Personalized Motif Creator (`client/motif-editor.js`)**: Interactive accessible SVG composer with lotus, peacock, mandala, elephant, vine, geometric border, custom initials/dates, mirror symmetry, undo/redo, and sanitized SVG/PNG export.
+- **Henna Stain Visualizer (`client/stain-visualizer.js`)**: Interactive 0h → 6h → 24h → 48h oxidation timeline across 5 skin tones.
+- **Wedding Mehndi Planner (`client/wedding-planner.js`) & Customer Portal (`client/customer-portal.js`)**: Deterministic artist allocation/schedule generator with printable export and local guest workspace.
+- **White-Label Config (`shared/studio-config.js`)**: Centralized brand, palette, skin tones, stain stages, and feature toggles.
+
+## [2.0.0] - 2026-11-29 (Branch: `feature/xalveriq-mehndi-v2`)
+- Initial full-stack upgrade with Supabase SQL migration, serverless APIs, admin dashboard, PDF quotes, and multi-viewport test suites.

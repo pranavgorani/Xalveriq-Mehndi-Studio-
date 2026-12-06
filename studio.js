@@ -370,6 +370,12 @@ byId('bookingForm').onsubmit = e => {
 
   lastQuotePayload = {items, travel: travelKey, reference: quoteRef, expectedTotal: calc.total};
   lastQuoteResult = {...calc, reference: quoteRef};
+  try {
+    const sq = JSON.parse(localStorage.getItem('xalveriq_saved_quotes') || '[]');
+    sq.unshift({reference: quoteRef, total: calc.total, status: 'Estimate', date: value('bookingDate')});
+    localStorage.setItem('xalveriq_saved_quotes', JSON.stringify(sq.slice(0, 10)));
+    document.dispatchEvent(new CustomEvent('xalveriq:portal-update'));
+  } catch {}
 
   invalidateMessage();
   byId('quote').hidden = false;
