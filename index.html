@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#412530">
-<title>Xalveriq Mehndi Studio | Contemporary Henna Atelier in Mumbai</title>
-<meta name="description" content="Contemporary bridal, engagement, Arabic, and minimal mehndi artistry in Mumbai. Explore licensed design inspiration, preview motifs on your hand, and calculate transparent rupee estimates.">
+<meta name="theme-color" content="#FAF7F0">
+<title>Xalveriq Mehndi Studio | Tradition Reimagined. Art Powered by Intelligence.</title>
+<meta name="description" content="Xalveriq Mehndi Studio: interactive 3D bridal hand preview, live AR mehndi try-on, AI Design Lab, motif creator, stain visualizer, and transparent Mumbai rupee estimates.">
 <link rel="canonical" href="https://awerfgb.vercel.app/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Xalveriq Mehndi Studio | Contemporary Henna Atelier">
-<meta property="og:description" content="Explore signature mehndi styles, try motifs on your hand on-device, and calculate transparent Mumbai estimates.">
+<meta property="og:title" content="Xalveriq Mehndi Studio | AI + 3D + AR Henna Experience">
+<meta property="og:description" content="Tradition Reimagined. Art Powered by Intelligence. Explore 3D mehndi previews, AR try-on, and transparent Mumbai estimates.">
 <meta property="og:url" content="https://awerfgb.vercel.app/">
 <meta property="og:image" content="https://awerfgb.vercel.app/assets/photography/hero.webp">
 <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml">
@@ -19,7 +19,7 @@
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "Xalveriq Mehndi Studio",
-  "description": "Contemporary mehndi and henna atelier serving Mumbai and destination celebrations.",
+  "description": "Contemporary mehndi and henna atelier combining traditional artistry with 3D visualization, AR try-on, and intelligent consultation in Mumbai.",
   "areaServed": "Mumbai, India",
   "url": "https://awerfgb.vercel.app/"
 }
@@ -29,7 +29,7 @@
 <a class="skip" href="#collection">Skip to designs</a>
 <header>
   <a class="logo" href="#">
-    <img src="/assets/brand-mark.svg" alt="" width="36" height="36">
+    <img src="/assets/brand-mark.svg" alt="" width="34" height="34">
     <span>Xalveriq<small>Mehndi Studio</small></span>
   </a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">
@@ -38,11 +38,11 @@
   </button>
   <nav id="navigation" aria-label="Studio navigation">
     <a href="#collection">Collections</a>
-    <a href="#portfolio">Gallery</a>
-    <a href="#finder">Style finder</a>
-    <a href="#tryon">Try on</a>
-    <a href="#mood">Mood board</a>
-    <a href="#help">FAQ</a>
+    <a href="#studio3d">3D Studio</a>
+    <a href="#tryon">Virtual Try-On</a>
+    <a href="#design-lab">AI Design Lab</a>
+    <a href="#booking">Estimate</a>
+    <a href="#help">Concierge</a>
   </nav>
   <a class="btn header-cta" href="#booking">Get an estimate</a>
 </header>
@@ -50,38 +50,21 @@
 <main>
   <section class="hero">
     <div class="intro">
-      <div class="eyebrow">Mumbai &nbsp;/&nbsp; Contemporary henna atelier</div>
-      <h1>Art on your hands.<br><i>Memories for a lifetime.</i></h1>
-      <p>From heirloom bridal palms to a single trailing vine, explore curated henna styles, preview motifs on your own hand, and plan your Mumbai appointment with transparent pricing.</p>
+      <div class="eyebrow">Tradition Reimagined &nbsp;/&nbsp; Art Powered by Intelligence</div>
+      <h1>Art That Tells<br><i>Your Story.</i></h1>
+      <p>Discover, personalize and experience your perfect mehndi design through intelligent technology and timeless artistry.</p>
       <div class="actions">
-        <a class="btn" href="#collection">Explore designs</a>
-        <a class="under" href="#booking">Get an estimate</a>
+        <a class="btn" href="#design-lab">Design Your Mehndi</a>
+        <a class="btn secondary-btn" href="#tryon">Try On in AR</a>
+        <a class="under" href="#collection">Explore Collections</a>
       </div>
     </div>
-    <figure>
-      <img src="/assets/photography/hero.webp" srcset="/assets/photography/hero-small.webp 720w, /assets/photography/hero.webp 1440w" sizes="(max-width: 720px) 100vw, 51vw" alt="Bridal hands adorned with intricate henna and gold bangles" width="1200" height="900">
-      <figcaption>Bridal Heirloom · Licensed design inspiration</figcaption>
-    </figure>
-  </section>
-
-  <section id="about" class="collection editorial-band">
-    <div class="eyebrow">The Atelier &amp; Services</div>
-    <div class="heading">
-      <h2>Crafted for intimate ceremonies and grand celebrations</h2>
-    </div>
-    <div class="services-grid">
-      <article class="service-item">
-        <h3>Bridal &amp; Engagement</h3>
-        <p>Layered paisleys, lotus motifs, architectural arches, and personalised lettering tailored to your ceremony timeline.</p>
-      </article>
-      <article class="service-item">
-        <h3>Arabic &amp; Indo-Arabic</h3>
-        <p>Sweeping floral trails and shaded leaves with balanced negative space for sangeet, engagement, and festive occasions.</p>
-      </article>
-      <article class="service-item">
-        <h3>Guest Groups &amp; Minimal</h3>
-        <p>Coordinated family sittings and contemporary wrist or finger ornaments with clear per-person rates.</p>
-      </article>
+    <div class="hero-stage">
+      <canvas id="hero3dCanvas" width="520" height="420" aria-label="Interactive 3D bridal hand with gold bangles and henna"></canvas>
+      <div class="hero-stage-controls">
+        <span class="hero-badge">Procedural 3D WebGL Showcase</span>
+        <button type="button" id="heroPauseMotion" class="secondary-btn" aria-pressed="false">Pause 3D motion</button>
+      </div>
     </div>
   </section>
 
@@ -94,7 +77,203 @@
     <div class="grid" id="cards"></div>
   </section>
 
-  <section id="portfolio" class="collection editorial-band">
+  <section id="studio3d" class="collection editorial-band">
+    <div class="eyebrow">Interactive 3D Hand Engine</div>
+    <div class="heading">
+      <h2>3D Mehndi Experience</h2>
+      <span class="muted">Drag to rotate 360° · Scroll to zoom · Procedural 3D hand prototype</span>
+    </div>
+    <div class="studio3d-layout">
+      <canvas id="studio3dCanvas" width="560" height="440" aria-label="Interactive 3D hand model"></canvas>
+      <div class="studio3d-controls surface-card">
+        <div class="chips" role="group" aria-label="3D hand camera views">
+          <button type="button" data-3d-view="front">Front</button>
+          <button type="button" data-3d-view="back">Back</button>
+          <button type="button" data-3d-view="left">Left</button>
+          <button type="button" data-3d-view="right">Right</button>
+          <button type="button" data-3d-view="reset">Reset</button>
+          <button type="button" id="d3ZoomIn">+</button>
+          <button type="button" id="d3ZoomOut">−</button>
+        </div>
+        <label>Design pattern<select id="d3Design">
+          <option value="bridal">Bridal Heritage</option>
+          <option value="arabic">Arabic Elegance</option>
+          <option value="indo-arabic">Indo-Arabic Fusion</option>
+          <option value="mandala">Mandala Pattern</option>
+          <option value="geometric">Geometric Pattern</option>
+          <option value="minimal">Modern Minimal</option>
+        </select></label>
+        <label>Skin tone<select id="d3Skin">
+          <option value="#f2cfb6">Porcelain Ivory</option>
+          <option value="#dca982" selected>Warm Wheatish</option>
+          <option value="#c88c62">Golden Olive</option>
+          <option value="#a66d46">Rich Caramel</option>
+          <option value="#7a492c">Deep Umber</option>
+        </select></label>
+        <label>Stain appearance<select id="d3Stain">
+          <option value="#5b2416">Deep Brown (48h mature)</option>
+          <option value="#9e431f">Reddish Brown (24h)</option>
+          <option value="#d97236">Fresh Orange (6h)</option>
+          <option value="#2f2419">Fresh Henna Paste</option>
+        </select></label>
+        <label>Personalised initials<input id="d3Initials" maxlength="6" placeholder="e.g. A & V"></label>
+        <label>Pattern scale<input type="range" id="d3Scale" min="65" max="135" value="100"></label>
+        <label>Opacity<input type="range" id="d3Opacity" min="25" max="100" value="90"></label>
+        <label class="creative-check"><input type="checkbox" id="d3BeforeAfter"> Before (bare hand) comparison</label>
+        <div class="actions">
+          <button type="button" id="d3AnimPlay">Play application</button>
+          <button type="button" id="d3AnimPause" class="secondary-btn">Pause</button>
+          <button type="button" id="d3AnimReplay" class="secondary-btn">Replay</button>
+          <label>Speed<select id="d3AnimSpeed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="collection" id="tryon">
+    <div class="eyebrow">Xalveriq Virtual Try-On</div>
+    <div class="heading">
+      <h2>Live AR &amp; Photo Try-On</h2>
+      <span class="muted">Processed locally on your device · Frames are never recorded or uploaded</span>
+    </div>
+    <div class="tryon-layout">
+      <div class="tryon-controls surface-card">
+        <div class="actions">
+          <button type="button" id="arStartCamera">Start live AR camera</button>
+          <button type="button" id="arStopCamera" class="secondary-btn" hidden>Stop camera</button>
+          <button type="button" id="arSwitchCamera" class="secondary-btn" hidden>Switch camera</button>
+          <button type="button" id="arCaptureBtn" hidden>Save AR capture</button>
+        </div>
+        <label>Hand side<select id="arHandSide"><option value="Palm">Palm side</option><option value="Back of hand">Back of hand</option></select></label>
+        <video id="arVideo" playsinline muted hidden></video>
+        <p id="arConfidence" class="muted" role="status">Camera optional: start live AR or upload a hand photograph below.</p>
+        <label class="upload">Upload a photo of your hand (fallback)<input type="file" id="tryOnPhoto" accept="image/jpeg,image/png,image/webp"></label>
+        <label>Select motif overlay<select id="tryOnDesign">
+          <option value="arabic">Arabic Florals Overlay</option>
+          <option value="bridal">Bridal Heirloom Overlay</option>
+          <option value="minimal">Modern Minimal Overlay</option>
+        </select></label>
+        <label>Scale (%)<input type="range" id="tryOnScale" min="30" max="180" value="100"></label>
+        <label>Horizontal position<input type="range" id="tryOnX" min="-160" max="160" value="0"></label>
+        <label>Vertical position<input type="range" id="tryOnY" min="-160" max="160" value="0"></label>
+        <label>Rotation (deg)<input type="range" id="tryOnRotate" min="-180" max="180" value="0"></label>
+        <label>Opacity (%)<input type="range" id="tryOnOpacity" min="20" max="100" value="82"></label>
+        <div class="actions">
+          <button type="button" id="tryOnReset" class="secondary-btn">Reset alignment</button>
+          <button type="button" id="tryOnDownload">Download preview</button>
+          <button type="button" id="tryOnAttach">Estimate this design</button>
+        </div>
+        <p id="tryOnStatus" class="muted" role="status">Approximate visual preview only — final placement varies by hand anatomy.</p>
+      </div>
+      <div class="tryon-stage">
+        <canvas id="tryOnCanvas" width="480" height="480"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section id="design-lab" class="collection editorial-band">
+    <div class="eyebrow">Xalveriq AI Design Lab</div>
+    <div class="heading">
+      <h2>Imagine it. Personalize it. Experience it.</h2>
+      <span class="muted">Generate bespoke mehndi concepts with procedural SVG fallback</span>
+    </div>
+    <div class="lab-grid">
+      <form id="designLabForm" class="surface-card">
+        <label>Describe your dream design<textarea id="labPrompt" rows="3" required placeholder="Intricate bridal mehndi with lotus flowers, peacocks, and wedding initials…"></textarea></label>
+        <label>Occasion<select id="labOccasion"><option value="wedding">Wedding</option><option value="engagement">Engagement</option><option value="festival">Festival</option><option value="party">Party</option></select></label>
+        <label>Style<select id="labStyle"><option value="traditional">Traditional</option><option value="arabic">Arabic</option><option value="indo-arabic">Indo-Arabic</option><option value="minimal">Minimal</option><option value="portrait">Portrait</option></select></label>
+        <label>Coverage<select id="labCoverage"><option value="bridal">Full Bridal</option><option value="full">Full Hand</option><option value="half">Half Hand</option><option value="minimal">Minimal</option></select></label>
+        <label>Complexity<select id="labComplexity"><option value="intricate">Intricate</option><option value="moderate">Moderate</option><option value="simple">Simple</option></select></label>
+        <label>Symmetry<select id="labSymmetry"><option value="mirror">Symmetrical / Mirrored</option><option value="flowing">Asymmetrical / Flowing</option></select></label>
+        <label>Density<select id="labDensity"><option value="dense">Dense</option><option value="balanced">Balanced</option><option value="airy">Airy negative space</option></select></label>
+        <label>Initials<input id="labInitials" maxlength="6" placeholder="e.g. R & S"></label>
+        <label>Budget (INR)<input id="labBudget" type="number" min="800" step="100" value="12000"></label>
+        <button type="submit">Generate concept</button>
+      </form>
+      <div class="lab-stage" id="labPreview">
+        <p class="muted">Submit your prompt to generate a personalised henna concept.</p>
+      </div>
+      <div class="surface-card">
+        <div id="labInfo"><p class="muted">Concept details, artist notes, and 3D/booking actions appear here.</p></div>
+        <div class="actions">
+          <button type="button" id="labSaveBtn" class="secondary-btn">Save concept</button>
+          <button type="button" id="labApply3dBtn" class="secondary-btn">Apply to 3D hand</button>
+          <button type="button" id="labDownloadBtn" class="secondary-btn">Download SVG</button>
+          <button type="button" id="labBookBtn">Estimate &amp; book</button>
+        </div>
+      </div>
+    </div>
+    <div id="labSavedGrid" class="services-grid"></div>
+  </section>
+
+  <section id="motif-editor" class="collection">
+    <div class="eyebrow">Personalized Motif Creator</div>
+    <div class="heading">
+      <h2>Compose custom wedding motifs</h2>
+      <span class="muted">Drag or use arrow keys to position · Sanitized SVG &amp; PNG export</span>
+    </div>
+    <div class="motif-layout">
+      <div class="motif-stage">
+        <svg id="motifCanvas" viewBox="0 0 400 400" width="400" height="400" aria-label="Custom motif composition canvas"></svg>
+      </div>
+      <div class="surface-card tryon-controls">
+        <label>Motif element<select id="motifType">
+          <option value="lotus">Lotus Flower</option>
+          <option value="peacock">Peacock</option>
+          <option value="mandala">Mandala</option>
+          <option value="elephant">Royal Elephant</option>
+          <option value="vine">Floral Vine</option>
+          <option value="border">Geometric Border</option>
+          <option value="text">Custom Initials / Date</option>
+        </select></label>
+        <label>Custom text (for initials/date)<input id="motifCustomText" maxlength="20" placeholder="A & V · 2026"></label>
+        <div class="actions">
+          <button type="button" id="motifAddBtn">Add motif</button>
+          <button type="button" id="motifUndoBtn" class="secondary-btn">Undo</button>
+          <button type="button" id="motifRedoBtn" class="secondary-btn">Redo</button>
+          <button type="button" id="motifDupBtn" class="secondary-btn">Duplicate</button>
+          <button type="button" id="motifDelBtn" class="secondary-btn">Delete</button>
+        </div>
+        <label class="creative-check"><input type="checkbox" id="motifSymmetry"> Mirror symmetry</label>
+        <label>Rotate<input type="range" id="motifRotate" min="-180" max="180" value="0"></label>
+        <label>Scale<input type="range" id="motifScale" min="50" max="200" value="100"></label>
+        <div class="actions">
+          <button type="button" id="motifExportSvg">Export SVG</button>
+          <button type="button" id="motifExportPng" class="secondary-btn">Export PNG</button>
+        </div>
+        <p id="motifStatus" class="muted" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="stain-visualizer" class="collection editorial-band">
+    <div class="eyebrow">Henna Stain Visualizer</div>
+    <div class="heading">
+      <h2>Approximate stain maturation</h2>
+      <span class="muted">Actual colour depends on paste quality, warmth, and aftercare</span>
+    </div>
+    <div class="studio3d-layout">
+      <div class="surface-card tryon-controls">
+        <label>Timeline stage<input type="range" id="stainStageSlider" min="0" max="3" step="1" value="3"></label>
+        <label>Skin tone<select id="stainSkinSelect">
+          <option value="fair">Porcelain Ivory</option>
+          <option value="wheatish" selected>Warm Wheatish</option>
+          <option value="olive">Golden Olive</option>
+          <option value="medium">Rich Caramel</option>
+          <option value="deep">Deep Umber</option>
+        </select></label>
+        <strong id="stainStageLabel"></strong>
+        <p id="stainStageNote" class="muted"></p>
+      </div>
+      <div class="tryon-stage">
+        <div id="stainSwatch" class="stain-swatch">
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="50" cy="50" r="26"/><circle cx="50" cy="50" r="12"/><path d="M50 12v12M50 76v12M12 50h12M76 50h12"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio" class="collection">
     <div class="eyebrow">Reference Catalogue</div>
     <div class="heading">
       <h2>Explore all categories</h2>
@@ -108,7 +287,7 @@
     <div>
       <div class="eyebrow">Style finder &amp; consultation</div>
       <h2>Find your motif.</h2>
-      <p>Describe the look you love in English, Hindi, Marathi, or Hinglish. Our offline style matcher prepares a downloadable artist brief immediately, and optional AI consultation can refine complex requests when enabled.</p>
+      <p>Describe the look you love in English, Hindi, Marathi, or Hinglish. Our offline style matcher prepares a downloadable artist brief immediately, and optional AI consultation refines complex requests when enabled.</p>
       <div class="ai-box" id="aiConsultBox">
         <p class="muted" id="aiConsultStatus">AI design consultant is offline. Use the deterministic style matcher alongside.</p>
         <div id="aiConsultControls" hidden>
@@ -135,47 +314,15 @@
     </div>
   </section>
 
-  <section class="collection" id="tryon">
-    <div class="eyebrow">Virtual Preview</div>
-    <div class="heading">
-      <h2>Try a design on your hand</h2>
-      <span class="muted">Processed entirely on your device · Approximate visual preview only</span>
-    </div>
-    <div class="tryon-layout">
-      <div class="tryon-controls">
-        <label class="upload">Upload a photo of your hand<input type="file" id="tryOnPhoto" accept="image/jpeg,image/png,image/webp"></label>
-        <label>Select motif overlay<select id="tryOnDesign">
-          <option value="arabic">Arabic Florals Overlay</option>
-          <option value="bridal">Bridal Heirloom Overlay</option>
-          <option value="minimal">Modern Minimal Overlay</option>
-        </select></label>
-        <label>Scale (%)<input type="range" id="tryOnScale" min="30" max="180" value="100"></label>
-        <label>Horizontal position<input type="range" id="tryOnX" min="-160" max="160" value="0"></label>
-        <label>Vertical position<input type="range" id="tryOnY" min="-160" max="160" value="0"></label>
-        <label>Rotation (deg)<input type="range" id="tryOnRotate" min="-180" max="180" value="0"></label>
-        <label>Opacity (%)<input type="range" id="tryOnOpacity" min="20" max="100" value="82"></label>
-        <div class="actions">
-          <button type="button" id="tryOnReset" class="secondary-btn">Reset alignment</button>
-          <button type="button" id="tryOnDownload">Download preview</button>
-          <button type="button" id="tryOnAttach">Estimate this design</button>
-        </div>
-        <p id="tryOnStatus" class="muted" role="status">Upload a hand photo or preview directly over the studio canvas.</p>
-      </div>
-      <div class="tryon-stage">
-        <canvas id="tryOnCanvas" width="480" height="480"></canvas>
-      </div>
-    </div>
-  </section>
-
-  <section class="collection editorial-band" id="mood">
-    <div class="eyebrow">Design References</div>
+  <section class="collection" id="mood">
+    <div class="eyebrow">Bridal Outfit &amp; Palette Matching</div>
     <div class="heading">
       <h2>Your mood board</h2>
     </div>
-    <p>Choose a motif or upload an inspiration photo to find the closest colour palette in the collection. We compare colour proportions across each whole image, including the background. Your photo stays on this device unless you opt into AI motif analysis.</p>
+    <p>Upload a bridal lehenga, saree, jewellery, or inspiration photo to match the closest colour palette in our collection on-device.</p>
     <div class="chips" id="moodKeys"></div>
     <div id="visionTools">
-      <label class="upload">Match an inspiration photo<input type="file" id="inspiration" accept="image/jpeg,image/png,image/webp"></label>
+      <label class="upload">Match an outfit or inspiration photo<input type="file" id="inspiration" accept="image/jpeg,image/png,image/webp"></label>
     </div>
     <div id="board" aria-live="polite"></div>
   </section>
@@ -261,30 +408,45 @@
     </div>
   </section>
 
-  <section id="aftercare" class="collection">
-    <div class="eyebrow">Aftercare Guide</div>
+  <section id="wedding-planner" class="collection">
+    <div class="eyebrow">Wedding Mehndi Planner</div>
     <div class="heading">
-      <h2>Caring for your stain</h2>
+      <h2>Coordinate bridal &amp; family sittings</h2>
+      <span class="muted">Deterministic artist allocation &amp; timeline generator</span>
     </div>
-    <div class="services-grid">
-      <article class="service-item">
-        <h3>1. Let the paste set undisturbed</h3>
-        <p>Keep the design uncovered and still while it dries. Drying time varies with paste thickness and Mumbai humidity.</p>
-      </article>
-      <article class="service-item">
-        <h3>2. Gentle paste removal</h3>
-        <p>Follow your artist’s exact instructions for removing dried paste. Avoid harsh scrubbing or premature washing.</p>
-      </article>
-      <article class="service-item">
-        <h3>3. Protect the developing colour</h3>
-        <p>Avoid direct water contact immediately after removal so the natural henna stain can deepen evenly over 24–48 hours.</p>
-      </article>
+    <div class="studio3d-layout">
+      <form id="weddingPlannerForm" class="surface-card">
+        <label>Wedding date<input type="date" id="wpDate"></label>
+        <label>Event start time<input type="time" id="wpStartTime" value="11:00"></label>
+        <label>Venue<input id="wpVenue" placeholder="Juhu, Mumbai"></label>
+        <label>Bridal requirement<select id="wpBridal"><option value="bridal">Full Bridal (Hands &amp; Feet)</option><option value="full">Full Hand</option><option value="none">Guests only</option></select></label>
+        <label>Number of guests<input type="number" id="wpGuests" min="1" max="200" value="15"></label>
+        <label>Guest coverage<select id="wpGuestCoverage"><option value="minimal">Minimal</option><option value="half" selected>Half Hand</option><option value="full">Full Hand</option></select></label>
+        <label>Artists requested<input type="number" id="wpArtists" min="1" max="12" value="3"></label>
+        <button type="submit">Generate event schedule</button>
+      </form>
+      <div class="surface-card">
+        <div id="weddingPlanOutput"><p class="muted">Enter guest count and coverage to calculate artist hours and schedule.</p></div>
+        <button type="button" id="weddingPlanPrint" class="secondary-btn" hidden>Download event plan</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="customer-portal" class="collection editorial-band">
+    <div class="eyebrow">Customer Dashboard</div>
+    <div class="heading">
+      <h2>Your saved studio workspace</h2>
+      <span class="muted" id="customerPortalMode">Local Guest Mode</span>
+    </div>
+    <div id="customerPortalContent" class="services-grid"></div>
+    <div class="actions">
+      <button type="button" id="customerClearData" class="secondary-btn">Clear local saved data</button>
     </div>
   </section>
 
   <section class="planner" id="help">
     <div>
-      <div class="eyebrow">Studio Concierge</div>
+      <div class="eyebrow">Xalveriq Bridal Concierge</div>
       <h2>Ask the studio.</h2>
       <p>Find quick answers about rates, travel, booking, drying, and aftercare. All responses are grounded in verified studio policies.</p>
     </div>
@@ -298,7 +460,7 @@
 
 <footer>
   <div>
-    <strong>Xalveriq Mehndi Studio</strong> · Mumbai, India · <span class="muted">Powered by Xalveriq</span>
+    <strong>Xalveriq Mehndi Studio</strong> · Mumbai, India · <span class="muted">Powered by Xalveriq · Intelligent Business Automation</span>
   </div>
   <div class="footer-links">
     <a href="/policies.html">Privacy &amp; Booking Policies</a>
@@ -317,12 +479,20 @@
 </dialog>
 
 <script src="/config.js"></script>
+<script src="/shared/studio-config.js"></script>
 <script src="/shared/pricing.js"></script>
 <script src="/shared/catalogue.js"></script>
 <script src="/client/context.js"></script>
 <script src="/studio.js"></script>
 <script src="/gallery.js"></script>
 <script src="/mood.js"></script>
+<script src="/client/engine3d.js"></script>
+<script src="/client/ar.js"></script>
 <script src="/client/creative.js"></script>
+<script src="/client/design-lab.js"></script>
+<script src="/client/motif-editor.js"></script>
+<script src="/client/stain-visualizer.js"></script>
+<script src="/client/wedding-planner.js"></script>
+<script src="/client/customer-portal.js"></script>
 </body>
 </html>
